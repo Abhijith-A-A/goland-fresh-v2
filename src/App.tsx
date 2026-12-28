@@ -31,7 +31,7 @@ import { Faq } from '@/components/ui/faq';
 // --- Pulled directly from @beui ---
 import { TiltCard } from '@/components/ui/tilt-card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { useSound } from '@/lib/sound';
+import { SoundProvider } from '@/lib/sound';
 
 // --- Pulled directly from @beautifului ---
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
@@ -62,7 +62,7 @@ const SQUAD_DATA = {
 
 export function App() {
   const reduce = useReducedMotion();
-  const { muted, setMuted } = useSound();
+  const [muted, setMuted] = useState(false);
 
   // Hero scroll parallax
   const heroRef = useRef<HTMLElement>(null);
@@ -153,6 +153,7 @@ export function App() {
   const activeSquad = SQUAD_DATA[squad];
 
   return (
+    <SoundProvider enabled={!muted}>
     <div className="min-h-screen bg-background text-foreground">
       {/* Minimal Studio Header inspired by uizze.com / inspora.design */}
       <header className="fixed inset-x-0 top-0 z-40 border-b border-border/80 bg-background/80 backdrop-blur-md">
@@ -411,7 +412,7 @@ export function App() {
               <SegmentedControl
                 options={['Red Outlaws', 'Green Rangers'] as const}
                 value={squad}
-                onChange={setSquad}
+                onChange={(v) => setSquad(v as 'Red Outlaws' | 'Green Rangers')}
                 className="w-fit min-w-[260px]"
               />
             </div>
@@ -838,6 +839,7 @@ export function App() {
         </DialogContent>
       </Dialog>
     </div>
+    </SoundProvider>
   );
 }
 
