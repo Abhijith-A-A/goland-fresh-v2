@@ -1,0 +1,57 @@
+<!doctype html>
+<!--
+  Source:  uizze.com/design + inspora.design (curated web product visual DNA — NOT GO.Land photos)
+  Feels:   editorial dark studio with sharp slate surfaces, emerald product accent, tactile motion
+  Rules:   - Deep slate ground #111318, elevated panel #171c25, border #262e3a; never pure black #000000
+           - Primary ink #f1f4f8, secondary #9aa4b2, muted #6c7480; opacity hierarchy on dark
+           - Product accent emerald #4d8f60 / #5eb57c (from uizze.com/design real product colors), warm brass #b77440 secondary
+           - Display Space Grotesk 600–700, tight tracking -0.03em; UI DM Sans 400–600; tabular-nums for data
+           - Component origins: shadcn/ui (Radix), @rare-ui, beautifului.dev, beui.dev, transitions.dev
+  Avoid:   purple gradients, 3 equal card trios, eyebrow text, pulse icons, glowing text, emojis, icon spam, fake names
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visual DNA · uizze.com &amp; inspora.design</title>
+    <style>
+      :root {
+        --taste-ground: #111318;
+        --taste-surface: #171c25;
+        --taste-border: rgba(241, 244, 248, 0.1);
+        --taste-ink: #f1f4f8;
+        --taste-muted: #9aa4b2;
+        --taste-accent: #4d8f60;
+        --taste-accent-bright: #5eb57c;
+        --taste-signal: #3785ed;
+        --taste-warm: #c28746;
+      }
+      body {
+        margin: 0;
+        padding: 40px;
+        background: var(--taste-ground);
+        color: var(--taste-ink);
+        font-family: "DM Sans", system-ui, sans-serif;
+      }
+      .bar {
+        display: flex;
+        height: 88px;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--taste-border);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Palette · Extracted from uizze.com/design real product tokens</h1>
+    <div class="bar">
+      <div style="flex: 32; background: #111318"></div>
+      <div style="flex: 20; background: #171c25"></div>
+      <div style="flex: 16; background: #32724d"></div>
+      <div style="flex: 12; background: #5eb57c"></div>
+      <div style="flex: 8; background: #3785ed"></div>
+      <div style="flex: 6; background: #c28746"></div>
+      <div style="flex: 6; background: #f1f4f8"></div>
+    </div>
+  </body>
+</html>

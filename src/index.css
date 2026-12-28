@@ -1,0 +1,160 @@
+@import "tailwindcss";
+@import "./styles/transitions-dev.css";
+
+/* Visual DNA tokens extracted from uizze.com/design + inspora.design */
+@theme inline {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* shadcn/ui + @beui + @rare-ui semantic tokens */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* @beautifului tokens */
+  --color-surface: #171c25;
+  --color-line: #262f3c;
+  --color-line-strong: #374354;
+  --color-field: #1e2530;
+  --color-ink: #f1f4f8;
+  --color-ink-2: #c6cfdb;
+  --color-ink-3: #8c96a5;
+  --color-green: #5eb57c;
+  --color-green-tint: rgba(77, 143, 96, 0.16);
+  --color-orange: #c88a45;
+  --color-orange-tint: rgba(200, 138, 69, 0.16);
+  --color-red: #d45549;
+  --color-red-tint: rgba(212, 85, 73, 0.16);
+  --color-accent-tint: rgba(77, 143, 96, 0.18);
+  --color-accent-ink: #72c890;
+
+  /* Custom motion curves */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+:root {
+  color-scheme: dark;
+  --background: #111318;
+  --foreground: #f1f4f8;
+  --card: #171c25;
+  --card-foreground: #f1f4f8;
+  --popover: #171c25;
+  --popover-foreground: #f1f4f8;
+  --primary: #4d8f60;
+  --primary-foreground: #0d1410;
+  --secondary: #1e2530;
+  --secondary-foreground: #f1f4f8;
+  --muted: #1b222c;
+  --muted-foreground: #96a1b0;
+  --accent: #4d8f60;
+  --accent-foreground: #0d1410;
+  --destructive: #d45549;
+  --border: rgba(241, 244, 248, 0.1);
+  --border-strong: rgba(241, 244, 248, 0.2);
+  --input: rgba(241, 244, 248, 0.14);
+  --ring: #5eb57c;
+  --shadow-hairline: 0 0 0 1px rgba(241, 244, 248, 0.1);
+  --green: #5eb57c;
+  --orange: #c88a45;
+  --red: #d45549;
+  --radius: 0.75rem;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.scroll-anchor {
+  scroll-margin-top: 5.5rem;
+}
+
+::selection {
+  background: rgba(77, 143, 96, 0.35);
+  color: #f1f4f8;
+}
+
+:focus-visible {
+  outline: 2px solid #5eb57c;
+  outline-offset: 2px;
+}
+
+/* Custom scrollbar matching obsidian slate tokens */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #111318;
+}
+::-webkit-scrollbar-thumb {
+  background: #2b3443;
+  border-radius: 999px;
+  border: 2px solid #111318;
+}
+
+@keyframes marquee-x {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.kinetic-track {
+  display: flex;
+  width: max-content;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kinetic-track[data-running="true"] {
+    animation: marquee-x 32s linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
